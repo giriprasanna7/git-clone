@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Simple Frontend</title>
+</head>
+<body>
+  <h1>Simple Frontend</h1>
+  <button id="btn">Call /api/hello</button>
+  <pre id="out"></pre>
+
+  <script>
+    const out = document.getElementById('out');
+    const btn = document.getElementById('btn');
+
+    // Replace BACKEND_URL with the real NLB/LoadBalancer DNS later
+    const BACKEND_URL = "http://a8338b6a9a492454bb70b1d82f955209-6f40e4086c32c542.elb.us-east-1.amazonaws.com/api/hello";
+
+    btn.onclick = async () => {
+      out.textContent = 'fetching...';
+      try {
+        const r = await fetch(BACKEND_URL);
+        if (!r.ok) throw new Error('status ' + r.status);
+        const j = await r.json();
+        out.textContent = JSON.stringify(j, null, 2);
+      } catch (err) {
+        out.textContent = 'ERROR: ' + err.message;
+      }
+    };
+  </script>
+</body>
+</html>
